@@ -1,7 +1,7 @@
-const User = require("../models/user.model");
-const FoodPartner = require("../models/foodpartner.model");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+const User = require("../models/user.model"); //create a user model to interact with the users collection in the database
+const FoodPartner = require("../models/foodpartner.model"); //create a food partner model to interact with the food partners collection in the database
+const bcrypt = require("bcryptjs");//import the bcryptjs module to hash passwords and compare hashed passwords for authentication
+const jwt = require("jsonwebtoken");//import the jsonwebtoken module to create and verify JSON Web Tokens (JWT) for authentication and authorization
 
 
 // ================= USER REGISTER =================
@@ -23,9 +23,9 @@ const registerUser = async (req, res) => {
       });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10); //hash the password using bcrypt with a salt round of 10
 
-    const user = await User.create({
+    const user = await User.create({ //create a new user in the database with the provided details and the hashed password
       firstName,
       lastName,
       email,

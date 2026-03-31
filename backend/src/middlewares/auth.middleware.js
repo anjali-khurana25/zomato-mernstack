@@ -1,18 +1,18 @@
-const foodPartnerModel = require("../models/foodpartner.model");
+const foodPartnerModel = require("../models/foodpartner.model");//fetch foodpartner detail after token verification
 const userModel = require("../models/user.model");
-const jwt = require("jsonwebtoken");
+const jwt = require("jsonwebtoken");// TOKEN verification and creation
 
-async function authFoodPartnerMiddleware(req, res, next) {
-  const token = req.cookies.token;
+async function authFoodPartnerMiddleware(req, res, next) { //
+  const token = req.cookies.token; //cookies se token lena
 
   if (!token) {
-    return res.status(401).json({ message: "Please login first" });
+    return res.status(401).json({ message: "Please login first" }); 
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET); //verify krna token 
 
-    const foodPartner = await foodPartnerModel.findById(decoded.id);
+    const foodPartner = await foodPartnerModel.findById(decoded.id); 
     if (!foodPartner) {
       return res.status(401).json({ message: "Food partner not found" });
     }

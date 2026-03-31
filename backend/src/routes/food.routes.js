@@ -1,12 +1,12 @@
 const express = require("express");
-const FoodController = require("../controllers/food.controller");
-const authMiddleware = require("../middlewares/auth.middleware");
-const multer = require("multer");
+const FoodController = require("../controllers/food.controller");//import the FoodController to handle food-related requests and define the logic for each route
+const authMiddleware = require("../middlewares/auth.middleware");//import the authMiddleware to protect certain routes and ensure that only authenticated users or food partners can access them
+const multer = require("multer");//import the multer module to handle file uploads, specifically for uploading food videos
 
 const router = express.Router();
 
 const upload = multer({
-  storage: multer.memoryStorage(),
+  storage: multer.memoryStorage(),// Store uploaded videos in memory
 });
 
 // Create Food (Food Partner only)

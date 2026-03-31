@@ -1,7 +1,7 @@
-const mongoose = require("mongoose");
+const mongoose = require("mongoose");//import the mongoose module to connect to the MongoDB database
 
 function connectDB() {
-    mongoose.connect(process.env.MONGODB_URI)
+    mongoose.connect(process.env.MONGODB_URI)//connect to the MongoDB database using the connection string specified in the MONGODB_URI environment variable
     .then(()=>{
         console.log("MongoDB connected")
     })
